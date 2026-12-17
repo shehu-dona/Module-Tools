@@ -1,10 +1,10 @@
 import argparse
 
 parser = argparse.ArgumentParser(description="Implementing cat in python")      
-parser.add_argument("path")
+parser.add_argument("paths",nargs="+")
 args = parser.parse_args()
 
-with open(args.path, "r") as f:
-    content = f.read()
-
-print(content, end="")
+for path in args.paths:
+    with open(path, "r") as f:
+        content = f.read()        
+    print(content, end="")
