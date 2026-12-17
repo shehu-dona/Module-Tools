@@ -4,15 +4,12 @@ import argparse
 parser = argparse.ArgumentParser(description="Implementing cat in python")      
 
 # Define the arguments our program accepts (this only sets rules, it reads nothing yet)
+parser.add_argument("paths", nargs="+")  # one or more file paths, stored as a list
 
-parser.add_argument("paths",nargs="+")  # one or more file paths, stored as a list
-
-parser.add_argument("-n", action="store_true")# optional flag: True if -n is given, otherwise False
+parser.add_argument("-n", action="store_true") # optional flag: True if -n is given, otherwise False
 
 # Read the command line typed by the user and split it into flags and paths
 args = parser.parse_args()
-
-print(args.n)
 
 line_number = 1
 for path in args.paths:
