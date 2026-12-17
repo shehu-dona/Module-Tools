@@ -1,4 +1,5 @@
 import argparse
+import sys
 
 # Set up the parser and describe our program (shown in --help)
 parser = argparse.ArgumentParser(description="Implementing cat in python")      
@@ -14,9 +15,15 @@ parser.add_argument("-b", action="store_true")
 args = parser.parse_args()
 
 line_number = 1
+exit_code = 0
 for path in args.paths:
-    with open(path, "r") as f:
-        content = f.read()     
+    try:
+      with open(path, "r") as f:
+        content = f.read()   
+    except FileNotFoundError:
+        print(f"cat: {path}: No such file or directory", file=sys.stderr)
+        exit_code = 1
+        continue
     for line in content.splitlines():
         if args.b:
             if line == "":
@@ -30,3 +37,5 @@ for path in args.paths:
         else:
             print(line)
             line_number += 1
+
+sys.exit(exit_code)
